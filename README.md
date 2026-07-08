@@ -1,4 +1,4 @@
-# JukeboxPlus
+# Jukebox+
 
 > An interactive jukebox block that extends the vanilla jukebox with a 9-disc inventory, playback controls, and loop modes.
 
@@ -36,7 +36,7 @@ Requires a vanilla jukebox plus additional materials — check the in-game recip
 
 ## Supported versions
 
-JukeboxPlus ships a separate build per Minecraft version. **Download the file matching your Minecraft version** — each one covers a range:
+Jukebox+ ships a separate build per Minecraft version. **Download the file matching your Minecraft version** — each one covers a range:
 
 | Download | Works on | Java |
 |---|---|---|
@@ -55,14 +55,14 @@ All builds are Fabric and require [Fabric API](https://modrinth.com/mod/fabric-a
 
 1. Install [Fabric Loader](https://fabricmc.net/use/installer/)
 2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version
-3. Drop the **JukeboxPlus jar for your Minecraft version** (see the table above) and Fabric API into your `mods` folder
+3. Drop the **Jukebox+ jar for your Minecraft version** (see the table above) and Fabric API into your `mods` folder
 4. Launch
 
 ---
 
 ## AudioPlayer compatibility
 
-JukeboxPlus works with [AudioPlayer](https://modrinth.com/mod/audioplayer) custom MP3/WAV discs out of the box — no config needed.
+Jukebox+ works with [AudioPlayer](https://modrinth.com/mod/audioplayer) custom MP3/WAV discs out of the box — no config needed.
 
 **Required mods for custom audio to play:**
 
@@ -79,4 +79,4 @@ AudioPlayer streaming requires **Minecraft 1.20.4+**.
 
 ## Issues & Suggestions
 
-Found a bug or have an idea? [Open an issue on GitHub](https://github.com/kytxii/JukeboxPlus/issues).
+Found a bug or have an idea? [Open an issue on GitHub](https://github.com/kytxii/Jukebox+/issues).
