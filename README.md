@@ -40,12 +40,12 @@ Jukebox+ ships a separate build per Minecraft version. **Download the file match
 
 | Download | Works on | Java |
 |---|---|---|
-| `jukebox+ 1.1+1.19.4.jar` | 1.19.4 | 17 |
-| `jukebox+ 1.1+1.20.1.jar` | 1.20 – 1.20.2 | 17 |
-| `jukebox+ 1.1+1.20.4.jar` | 1.20.3 – 1.20.4 | 17 |
-| `jukebox+ 1.1+1.20.6.jar` | 1.20.5 – 1.20.6 | 21 |
-| `jukebox+ 1.1+1.21.1.jar` | 1.21 – 1.21.1 | 21 |
-| `jukebox+ 1.1+1.21.4.jar` | 1.21.2 – 1.21.4 | 21 |
+| `jukebox+1.1+1.19.4.jar` | 1.19.4 | 17 |
+| `jukebox+1.1+1.20.1.jar` | 1.20 – 1.20.2 | 17 |
+| `jukebox+1.2+1.20.4.jar` | 1.20.3 – 1.20.4 | 17 |
+| `jukebox+1.2+1.20.6.jar` | 1.20.5 – 1.20.6 | 21 |
+| `jukebox+1.2+1.21.1.jar` | 1.21 – 1.21.1 | 21 |
+| `jukebox+1.2+1.21.4.jar` | 1.21.2 – 1.21.4 | 21 |
 
 All builds are Fabric and require [Fabric API](https://modrinth.com/mod/fabric-api). 1.21.5+ isn't supported yet.
 
