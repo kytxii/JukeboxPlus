@@ -40,10 +40,10 @@ public class JukeboxPlusTopBlock extends Block {
 
     @Override
     //? if >=1.20.3 {
-    /*public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-    *///?} else {
-    public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-    //?}
+    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    //?} else {
+    /*public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    *///?}
         if (!world.isClient()) {
             BlockPos bottomPos = pos.down();
             BlockState bottomState = world.getBlockState(bottomPos);
@@ -61,10 +61,10 @@ public class JukeboxPlusTopBlock extends Block {
             }
         }
         //? if >=1.20.3 {
-        /*return super.onBreak(world, pos, state, player);
-        *///?} else {
-        super.onBreak(world, pos, state, player);
-        //?}
+        return super.onBreak(world, pos, state, player);
+        //?} else {
+        /*super.onBreak(world, pos, state, player);
+        *///?}
     }
 
     @Override

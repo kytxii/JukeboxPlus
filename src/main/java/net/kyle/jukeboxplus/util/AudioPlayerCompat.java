@@ -31,11 +31,11 @@ public class AudioPlayerCompat {
 
     // AudioPlayer only exists for Fabric/Quilt, so it can never be loaded on Forge/NeoForge.
     //? if fabric {
-    public static final boolean LOADED =
+    /*public static final boolean LOADED =
         Platform.isModLoaded("audioplayer");
-    //?} else {
-    /*public static final boolean LOADED = false;
-    *///?}
+    *///?} else {
+    public static final boolean LOADED = false;
+    //?}
 
     public static final boolean SVC_LOADED =
         Platform.isModLoaded("voicechat");

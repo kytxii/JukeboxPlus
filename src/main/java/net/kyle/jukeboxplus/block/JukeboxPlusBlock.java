@@ -7,7 +7,7 @@ import net.minecraft.state.property.Properties;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
 //? if >=1.20.3
-//import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
@@ -34,13 +34,13 @@ import net.minecraft.world.WorldView;
 public class JukeboxPlusBlock extends BlockWithEntity {
 
     //? if >=1.20.3 {
-    /*public static final MapCodec<JukeboxPlusBlock> CODEC = createCodec(JukeboxPlusBlock::new);
+    public static final MapCodec<JukeboxPlusBlock> CODEC = createCodec(JukeboxPlusBlock::new);
 
     @Override
     protected MapCodec<? extends BlockWithEntity> getCodec() {
         return CODEC;
     }
-    *///?}
+    //?}
 
     public JukeboxPlusBlock(Settings settings) {
         super(settings);
@@ -76,10 +76,10 @@ public class JukeboxPlusBlock extends BlockWithEntity {
 
     @Override
     //? if >=1.20.3 {
-    /*public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-    *///?} else {
-    public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
-    //?}
+    public BlockState onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    //?} else {
+    /*public void onBreak(World world, BlockPos pos, BlockState state, PlayerEntity player) {
+    *///?}
         if (!world.isClient()) {
             BlockPos topPos = pos.up();
             DiscCompat.stop(world, pos);
@@ -95,10 +95,10 @@ public class JukeboxPlusBlock extends BlockWithEntity {
             }
         }
         //? if >=1.20.3 {
-        /*return super.onBreak(world, pos, state, player);
-        *///?} else {
-        super.onBreak(world, pos, state, player);
-        //?}
+        return super.onBreak(world, pos, state, player);
+        //?} else {
+        /*super.onBreak(world, pos, state, player);
+        *///?}
     }
 
     @Override
@@ -130,12 +130,12 @@ public class JukeboxPlusBlock extends BlockWithEntity {
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(World world, BlockState state, BlockEntityType<T> type) {
         if (world.isClient()) return null;
         //? if >=1.20.3 {
-        /*return validateTicker(type, ModBlockEntities.JUKEBOX_PLUS_BLOCK_ENTITY,
+        return validateTicker(type, ModBlockEntities.JUKEBOX_PLUS_BLOCK_ENTITY,
             (w, pos, s, be) -> be.tick(w, pos, s));
-        *///?} else {
-        return checkType(type, ModBlockEntities.JUKEBOX_PLUS_BLOCK_ENTITY,
+        //?} else {
+        /*return checkType(type, ModBlockEntities.JUKEBOX_PLUS_BLOCK_ENTITY,
             (w, pos, s, be) -> be.tick(w, pos, s));
-        //?}
+        *///?}
     }
 
     @Override

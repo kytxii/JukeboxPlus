@@ -1,11 +1,13 @@
 package net.kyle.jukeboxplus.platform;
 
-import net.fabricmc.loader.api.FabricLoader;
-
 /** Loader queries. */
 public class Platform {
 
     public static boolean isModLoaded(String modId) {
-        return FabricLoader.getInstance().isModLoaded(modId);
+        //? if fabric {
+        /*return net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(modId);
+        *///?} else if neoforge {
+        return net.neoforged.fml.ModList.get().isLoaded(modId);
+        //?}
     }
 }

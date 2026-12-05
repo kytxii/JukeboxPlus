@@ -96,15 +96,26 @@ processResources {
 	def props = [
 		version             : version,
 		minecraft_dependency: deps.mcDep,
-		java_dependency     : ">=${deps.java}"
+		java_dependency     : ">=${deps.java}",
+		// mods.toml wants Maven ranges: ">=1.21 <1.21.2" -> "[1.21,1.21.2)"
+		minecraft_range     : deps.mcDep.replaceAll(/>=(\S+) <(\S+)/, '[$1,$2)'),
+		neoforge_range      : deps.neoforge ? "[${deps.neoforge.tokenize('.')[0..1].join('.')},)" : '',
+		// NeoForge 1.20.5 renamed the dependency flag
+		required            : stonecutter.eval(mcVersion, '>=1.20.5') ? 'type = "required"' : 'mandatory = true'
 	]
 	inputs.properties props
 
-	filesMatching('fabric.mod.json') {
+	filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
 		expand props
 	}
 	if (loader != 'fabric') {
 		exclude 'fabric.mod.json'
+	}
+	if (loader != 'neoforge') {
+		exclude 'META-INF/neoforge.mods.toml'
+	} else if (stonecutter.eval(mcVersion, '<1.20.5')) {
+		// NeoForge 1.20.4 still reads the Forge-era file name.
+		filesMatching('META-INF/neoforge.mods.toml') { name = 'mods.toml' }
 	}
 }
 
