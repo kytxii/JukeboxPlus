@@ -13,9 +13,9 @@
   "license": "CC-BY-NC-SA-4.0",
   "environment": "*",
   "entrypoints": {
-    "main": ["net.kyle.jukeboxplus.JukeboxPlus"],
-    "client": ["net.kyle.jukeboxplus.JukeboxPlusClient"],
-    "fabric-datagen": ["net.kyle.jukeboxplus.JukeboxPlusDataGenerator"]
+    "main": ["net.kyle.jukeboxplus.platform.fabric.JukeboxPlusFabric"],
+    "client": ["net.kyle.jukeboxplus.platform.fabric.JukeboxPlusFabricClient"],
+    "fabric-datagen": ["net.kyle.jukeboxplus.platform.fabric.JukeboxPlusFabricDataGenerator"]
   },
   "depends": {
     "fabricloader": ">=0.19.2",

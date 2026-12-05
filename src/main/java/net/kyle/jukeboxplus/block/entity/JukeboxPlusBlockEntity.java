@@ -1,7 +1,6 @@
 package net.kyle.jukeboxplus.block.entity;
 
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.kyle.jukeboxplus.platform.PlatformNetworking;
 import net.kyle.jukeboxplus.registry.ModBlockEntities;
 import net.kyle.jukeboxplus.screen.JukeboxPlusScreenHandler;
 import net.kyle.jukeboxplus.util.AudioPlayerCompat;
@@ -15,24 +14,19 @@ import net.minecraft.inventory.Inventories;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.PacketByteBuf;
 import net.minecraft.network.listener.ClientPlayPacketListener;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
+import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.collection.DefaultedList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-//? if >=1.20.5 {
-/*public class JukeboxPlusBlockEntity extends BlockEntity implements Inventory, ExtendedScreenHandlerFactory<BlockPos> {
-*///?} else {
-public class JukeboxPlusBlockEntity extends BlockEntity implements Inventory, ExtendedScreenHandlerFactory {
-//?}
+public class JukeboxPlusBlockEntity extends BlockEntity implements Inventory, NamedScreenHandlerFactory {
     private final DefaultedList<ItemStack> items = DefaultedList.ofSize(9, ItemStack.EMPTY);
 
     private int currentSlot = 0;
@@ -69,18 +63,6 @@ public class JukeboxPlusBlockEntity extends BlockEntity implements Inventory, Ex
     public JukeboxPlusBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.JUKEBOX_PLUS_BLOCK_ENTITY, pos, state);
     }
-
-    //? if >=1.20.5 {
-    /*@Override
-    public BlockPos getScreenOpeningData(ServerPlayerEntity player) {
-        return this.pos;
-    }
-    *///?} else {
-    @Override
-    public void writeScreenOpeningData(ServerPlayerEntity player, PacketByteBuf buf) {
-        buf.writeBlockPos(this.pos);
-    }
-    //?}
 
     @Override
     public Text getDisplayName() {
@@ -167,7 +149,7 @@ public class JukeboxPlusBlockEntity extends BlockEntity implements Inventory, Ex
         if (world instanceof ServerWorld serverWorld) {
             Packet<?> packet = toUpdatePacket();
             if (packet != null) {
-                PlayerLookup.tracking(this).forEach(p -> p.networkHandler.sendPacket(packet));
+                PlatformNetworking.sendToTracking(this, packet);
             }
         }
     }

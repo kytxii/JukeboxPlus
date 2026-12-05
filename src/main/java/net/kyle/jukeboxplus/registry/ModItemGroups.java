@@ -1,7 +1,7 @@
 package net.kyle.jukeboxplus.registry;
 
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.kyle.jukeboxplus.JukeboxPlus;
+import net.kyle.jukeboxplus.platform.PlatformRegistry;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
@@ -12,7 +12,7 @@ public class ModItemGroups {
     //? if >=1.20 {
     public static final ItemGroup JUKEBOX_PLUS_GROUP = Registry.register(Registries.ITEM_GROUP,
         JukeboxPlus.id("jukebox_plus"),
-        FabricItemGroup.builder()
+        PlatformRegistry.itemGroupBuilder(JukeboxPlus.id("jukebox_plus"))
             .displayName(Text.translatable("itemgroup.jukebox_plus"))
             .icon(() -> new ItemStack(ModBlocks.JUKEBOX_PLUS))
             .entries((displayContext, entries) -> {
@@ -21,7 +21,7 @@ public class ModItemGroups {
             .build());
     //?} else {
     /*public static final ItemGroup JUKEBOX_PLUS_GROUP =
-        FabricItemGroup.builder(JukeboxPlus.id("jukebox_plus"))
+        PlatformRegistry.itemGroupBuilder(JukeboxPlus.id("jukebox_plus"))
             .displayName(Text.translatable("itemgroup.jukebox_plus"))
             .icon(() -> new ItemStack(ModBlocks.JUKEBOX_PLUS))
             .entries((displayContext, entries) -> {

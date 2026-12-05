@@ -1,6 +1,5 @@
 package net.kyle.jukeboxplus;
 
-import net.fabricmc.api.ModInitializer;
 import net.kyle.jukeboxplus.registry.ModBlockEntities;
 import net.kyle.jukeboxplus.registry.ModBlocks;
 import net.kyle.jukeboxplus.registry.ModItemGroups;
@@ -12,7 +11,8 @@ import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class JukeboxPlus implements ModInitializer {
+/** Common mod setup, called by each loader's entrypoint. */
+public class JukeboxPlus {
 	public static final String MOD_ID = "jukeboxplus";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
@@ -30,8 +30,7 @@ public class JukeboxPlus implements ModInitializer {
 		//?}
 	}
 
-	@Override
-	public void onInitialize() {
+	public static void init() {
 		ModItems.registerModItems();
 		ModItemGroups.registerItemGroups();
 		ModBlocks.registerModBlocks();

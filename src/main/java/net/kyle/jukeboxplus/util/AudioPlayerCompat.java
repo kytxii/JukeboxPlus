@@ -1,6 +1,6 @@
 package net.kyle.jukeboxplus.util;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.kyle.jukeboxplus.platform.Platform;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -29,10 +29,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public class AudioPlayerCompat {
 
     public static final boolean LOADED =
-        FabricLoader.getInstance().isModLoaded("audioplayer");
+        Platform.isModLoaded("audioplayer");
 
     public static final boolean SVC_LOADED =
-        FabricLoader.getInstance().isModLoaded("voicechat");
+        Platform.isModLoaded("voicechat");
 
     // BlockPos → UUID channel returned by AudioManager.play()
     private static final Map<BlockPos, UUID> channels = new ConcurrentHashMap<>();

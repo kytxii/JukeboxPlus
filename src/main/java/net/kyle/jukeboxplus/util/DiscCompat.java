@@ -69,8 +69,7 @@ public class DiscCompat {
             net.minecraft.network.packet.s2c.play.StopSoundS2CPacket packet =
                 new net.minecraft.network.packet.s2c.play.StopSoundS2CPacket(
                     (net.minecraft.util.Identifier) null, net.minecraft.sound.SoundCategory.RECORDS);
-            net.fabricmc.fabric.api.networking.v1.PlayerLookup.around(serverWorld, pos, 64)
-                .forEach(p -> p.networkHandler.sendPacket(packet));
+            net.kyle.jukeboxplus.platform.PlatformNetworking.sendToAround(serverWorld, pos, 64, packet);
         }
         *///?} else {
         world.syncWorldEvent(1011, pos, 0);

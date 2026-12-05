@@ -1,5 +1,6 @@
 package net.kyle.jukeboxplus.block;
 
+import net.kyle.jukeboxplus.platform.PlatformMenus;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
@@ -81,7 +82,7 @@ public class JukeboxPlusTopBlock extends Block {
         if (!world.isClient()) {
             BlockEntity blockEntity = world.getBlockEntity(bottomPos);
             if (blockEntity instanceof JukeboxPlusBlockEntity jukeboxEntity) {
-                player.openHandledScreen(jukeboxEntity);
+                PlatformMenus.open(player, jukeboxEntity, jukeboxEntity.getPos());
             }
         }
         return ActionResult.SUCCESS;
