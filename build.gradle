@@ -1,31 +1,41 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id 'dev.architectury.loom-remap' version "${loom_version}"
 	id 'maven-publish'
 }
 
-// Stonecutter gives us the version this subproject is building for.
+// Stonecutter gives us the version this subproject is building for; the loader is
+// the suffix of the node name ("1.21.1-neoforge" -> "neoforge").
 def mcVersion = stonecutter.current.version
+def loader = project.name.tokenize('-')[1]
+
+// Lets source fork per loader with `//? if fabric`, `//? if forge`, `//? if neoforge`.
+stonecutter.constants.match(loader, 'fabric', 'forge', 'neoforge')
 
 // Per-version dependency table. Add a row when you add a version in settings.gradle.
+// forge / neoforge are only read by nodes of that loader; neoYarnPatch lines Yarn up
+// with NeoForge's method names (no patch is published for 1.20.4).
 def deps = [
-	'1.19.4':  [yarn: '1.19.4+build.2',  fapi: '0.87.2+1.19.4',   java: 17, mcDep: '>=1.19.4 <1.20'],
-	'1.20.1':  [yarn: '1.20.1+build.10', fapi: '0.92.8+1.20.1',   java: 17, mcDep: '>=1.20 <1.20.3'],
-	'1.20.4':  [yarn: '1.20.4+build.3',  fapi: '0.97.3+1.20.4',   java: 17, mcDep: '>=1.20.3 <1.20.5'],
-	'1.20.6':  [yarn: '1.20.6+build.3',  fapi: '0.100.8+1.20.6',  java: 21, mcDep: '>=1.20.5 <1.21'],
-	'1.21.1':  [yarn: '1.21.1+build.3',  fapi: '0.116.0+1.21.1',  java: 21, mcDep: '>=1.21 <1.21.2'],
-	'1.21.4':  [yarn: '1.21.4+build.8',  fapi: '0.119.4+1.21.4',  java: 21, mcDep: '>=1.21.2 <1.21.5'],
+	'1.19.4':  [yarn: '1.19.4+build.2',  fapi: '0.87.2+1.19.4',   forge: '45.4.5',     java: 17, mcDep: '>=1.19.4 <1.20'],
+	'1.20.1':  [yarn: '1.20.1+build.10', fapi: '0.92.8+1.20.1',   forge: '47.4.29',    java: 17, mcDep: '>=1.20 <1.20.3'],
+	'1.20.4':  [yarn: '1.20.4+build.3',  fapi: '0.97.3+1.20.4',   neoforge: '20.4.253', java: 17, mcDep: '>=1.20.3 <1.20.5'],
+	'1.20.6':  [yarn: '1.20.6+build.3',  fapi: '0.100.8+1.20.6',  neoforge: '20.6.144', neoYarnPatch: '1.20.6+build.6', java: 21, mcDep: '>=1.20.5 <1.21'],
+	'1.21.1':  [yarn: '1.21.1+build.3',  fapi: '0.116.0+1.21.1',  neoforge: '21.1.268', neoYarnPatch: '1.21+build.6',   java: 21, mcDep: '>=1.21 <1.21.2'],
+	'1.21.4':  [yarn: '1.21.4+build.8',  fapi: '0.119.4+1.21.4',  neoforge: '21.4.161', neoYarnPatch: '1.21+build.6',   java: 21, mcDep: '>=1.21.2 <1.21.5'],
 ][mcVersion]
 
-version = "${project.mod_version}+${mcVersion}"
+version = "${project.mod_version}+${mcVersion}-${loader}"
 group = project.maven_group
 
 repositories {
     maven { url "https://api.modrinth.com/maven" }
+    maven { url "https://maven.neoforged.net/releases/" }
 }
 
-fabricApi {
-	configureDataGeneration {
-		client = true
+if (loader == 'fabric') {
+	fabricApi {
+		configureDataGeneration {
+			client = true
+		}
 	}
 }
 
@@ -41,12 +51,26 @@ def apVersions = [
 
 dependencies {
 	minecraft "com.mojang:minecraft:${mcVersion}"
-	mappings "net.fabricmc:yarn:${deps.yarn}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${deps.fapi}"
+	if (loader == 'neoforge' && deps.neoYarnPatch) {
+		mappings loom.layered {
+			it.mappings "net.fabricmc:yarn:${deps.yarn}:v2"
+			it.mappings "dev.architectury:yarn-mappings-patch-neoforge:${deps.neoYarnPatch}"
+		}
+	} else {
+		mappings "net.fabricmc:yarn:${deps.yarn}:v2"
+	}
+
+	if (loader == 'fabric') {
+		modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${deps.fapi}"
+	} else if (loader == 'forge') {
+		forge "net.minecraftforge:forge:${mcVersion}-${deps.forge}"
+	} else if (loader == 'neoforge') {
+		neoForge "net.neoforged:neoforge:${deps.neoforge}"
+	}
 
 	def apVersion = apVersions[mcVersion]
-	if (apVersion) {
+	if (apVersion && loader == 'fabric') {
 		// modImplementation so Loom remaps the jar to Yarn; not bundled since we don't use `include`.
 		// At runtime AudioPlayer must be separately installed (declared in fabric.mod.json `suggests`).
 		modImplementation "maven.modrinth:audioplayer:${apVersion}"
@@ -79,13 +103,16 @@ processResources {
 	filesMatching('fabric.mod.json') {
 		expand props
 	}
+	if (loader != 'fabric') {
+		exclude 'fabric.mod.json'
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = deps.java
 }
 
-// Name every version's jar "jukeboxplus-<modver>+<mcver>.jar" instead of using the
+// Name every version's jar "jukeboxplus-<modver>+<mcver>-<loader>.jar" instead of using the
 // version-named Stonecutter subproject as the prefix.
 base {
 	archivesName = rootProject.name

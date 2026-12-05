@@ -4,8 +4,9 @@
 # Usage:  .\build-all.ps1
 
 $ErrorActionPreference = 'Stop'
-$versions = '1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4'
-
+$versions = '1.19.4-fabric', '1.20.1-fabric', '1.20.4-fabric', '1.20.6-fabric', '1.21.1-fabric', '1.21.4-fabric',
+            '1.19.4-forge', '1.20.1-forge',
+            '1.20.4-neoforge', '1.20.6-neoforge', '1.21.1-neoforge', '1.21.4-neoforge'
 Remove-Item 'build/libs/*.jar' -ErrorAction SilentlyContinue
 
 foreach ($v in $versions) {
@@ -17,7 +18,7 @@ foreach ($v in $versions) {
 }
 
 # Leave the tree on the vcs default so the working copy is clean to commit.
-& '.\gradlew.bat' 'Set active project to 1.20.1' --console=plain
+& '.\gradlew.bat' 'Set active project to 1.20.1-fabric' --console=plain
 
 Write-Host "`nDone. Jars in build/libs:" -ForegroundColor Green
 Get-ChildItem 'build/libs/*.jar' |

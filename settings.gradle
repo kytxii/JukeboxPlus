@@ -1,6 +1,9 @@
 pluginManagement {
 	repositories {
 		maven { url = 'https://maven.fabricmc.net/' }
+		maven { url = 'https://maven.architectury.dev/' }
+		maven { url = 'https://maven.minecraftforge.net/' }
+		maven { url = 'https://maven.neoforged.net/releases/' }
 		maven { url = 'https://maven.kikugie.dev/releases' }
 		maven { url = 'https://maven.kikugie.dev/snapshots' }
 		gradlePluginPortal()
@@ -23,10 +26,20 @@ stonecutter {
 		//   1.20.6  -> regime B, components (band 1.20.5-1.20.6, Java 21)
 		//   1.21.1  -> regime C, jukebox song (band 1.21-1.21.1)
 		//   1.21.4  -> regime D, post-1.21.2 (band 1.21.2-1.21.4; 1.21.6+ rendering rewrite deferred)
-		versions('1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4')
+		// Each node is "<mc>-<loader>". Forge covers the older bands, NeoForge the newer ones.
+		['1.19.4', '1.20.1', '1.20.4', '1.20.6', '1.21.1', '1.21.4'].each { version("$it-fabric", it) }
+		['1.19.4', '1.20.1'].each { version("$it-forge", it) }
+		['1.20.4', '1.20.6', '1.21.1', '1.21.4'].each { version("$it-neoforge", it) }
 		// The version git sees / the "default" checked-in active version.
-		vcsVersion = '1.20.1'
+		vcsVersion = '1.20.1-fabric'
 	}
+}
+
+// Architectury Loom picks its platform from the `loom.platform` property; derive it
+// from the node name so each subproject builds for its own loader.
+gradle.beforeProject { p ->
+	def loader = p.name.tokenize('-')[1]
+	if (loader) p.ext.set('loom.platform', loader)
 }
 
 // Should match your modid
