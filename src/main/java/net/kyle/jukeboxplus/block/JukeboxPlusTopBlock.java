@@ -1,5 +1,6 @@
 package net.kyle.jukeboxplus.block;
 
+import net.kyle.jukeboxplus.platform.PlatformMenus;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
@@ -21,6 +22,10 @@ import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.enums.DoubleBlockHalf;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.world.BlockView;
+import net.minecraft.item.ItemStack;
+//? if >=1.20.2 {
+/*import net.minecraft.world.WorldView;
+*///?}
 
 public class JukeboxPlusTopBlock extends Block {
     private static final VoxelShape SHAPE = Block.createCuboidShape(0, 0, 0, 16, 15, 16);
@@ -81,10 +86,22 @@ public class JukeboxPlusTopBlock extends Block {
         if (!world.isClient()) {
             BlockEntity blockEntity = world.getBlockEntity(bottomPos);
             if (blockEntity instanceof JukeboxPlusBlockEntity jukeboxEntity) {
-                player.openHandledScreen(jukeboxEntity);
+                PlatformMenus.open(player, jukeboxEntity, jukeboxEntity.getPos());
             }
         }
         return ActionResult.SUCCESS;
+    }
+
+    // The top half has no item, so pick-block (and hover tooltips) use the Jukebox+ item.
+    @Override
+    //? if >=1.21.2 {
+    /*protected ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state, boolean includeData) {
+    *///?} else if >=1.20.2 {
+    /*public ItemStack getPickStack(WorldView world, BlockPos pos, BlockState state) {
+    *///?} else {
+    public ItemStack getPickStack(BlockView world, BlockPos pos, BlockState state) {
+    //?}
+        return new ItemStack(ModBlocks.JUKEBOX_PLUS);
     }
 
     @Override

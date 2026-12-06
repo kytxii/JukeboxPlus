@@ -1,0 +1,8 @@
+{
+  "pack": {
+    "description": "JukeboxPlus resources",
+    "pack_format": ${pack_format},
+    "forge:resource_pack_format": ${pack_format},
+    "forge:data_pack_format": ${data_pack_format}
+  }
+}

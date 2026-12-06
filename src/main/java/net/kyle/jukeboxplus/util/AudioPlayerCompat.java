@@ -1,6 +1,6 @@
 package net.kyle.jukeboxplus.util;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.kyle.jukeboxplus.platform.Platform;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Soft-dependency bridge to AudioPlayer (1.10.x – 1.13.x for MC 1.20.4–1.21.4).
+ * Fabric only: AudioPlayer has no Forge/NeoForge builds, so every method is a no-op there.
  *
  * AudioPlayer does not have a public API package in these versions; we call the
  * internal classes (AudioManager, CustomSound, PlayerType, PlayerManager) directly.
@@ -28,18 +29,23 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class AudioPlayerCompat {
 
+    // AudioPlayer only exists for Fabric/Quilt, so it can never be loaded on Forge/NeoForge.
+    //? if fabric {
     public static final boolean LOADED =
-        FabricLoader.getInstance().isModLoaded("audioplayer");
+        Platform.isModLoaded("audioplayer");
+    //?} else {
+    /*public static final boolean LOADED = false;
+    *///?}
 
     public static final boolean SVC_LOADED =
-        FabricLoader.getInstance().isModLoaded("voicechat");
+        Platform.isModLoaded("voicechat");
 
     // BlockPos → UUID channel returned by AudioManager.play()
     private static final Map<BlockPos, UUID> channels = new ConcurrentHashMap<>();
 
     // Returns false on 1.19.4 and 1.20.1 — AP discs fall through to vanilla on those versions.
     public static boolean isAudioDisc(ItemStack stack) {
-        //? if >=1.20.4 {
+        //? if fabric && >=1.20.4 {
         /*return de.maxhenkel.audioplayer.CustomSound.of(stack) != null;
         *///?} else {
         return false;
@@ -47,7 +53,7 @@ public class AudioPlayerCompat {
     }
 
     public static void play(World world, BlockPos pos, ItemStack disc) {
-        //? if >=1.20.4 {
+        //? if fabric && >=1.20.4 {
         /*if (!(world instanceof net.minecraft.server.world.ServerWorld sw)) return;
         de.maxhenkel.audioplayer.CustomSound sound = de.maxhenkel.audioplayer.CustomSound.of(disc);
         if (sound == null) return;
@@ -62,7 +68,7 @@ public class AudioPlayerCompat {
     }
 
     public static void stop(BlockPos pos) {
-        //? if >=1.20.4 {
+        //? if fabric && >=1.20.4 {
         /*UUID channelId = channels.remove(pos);
         if (channelId != null) {
             de.maxhenkel.audioplayer.PlayerManager.instance().stop(channelId);
@@ -73,7 +79,7 @@ public class AudioPlayerCompat {
     }
 
     public static boolean isChannelStopped(BlockPos pos) {
-        //? if >=1.20.4 {
+        //? if fabric && >=1.20.4 {
         /*if (!SVC_LOADED) return false;
         UUID channelId = channels.get(pos);
         if (channelId == null) return true;

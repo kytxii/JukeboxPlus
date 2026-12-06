@@ -1,14 +1,12 @@
 package net.kyle.jukeboxplus.screen;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.kyle.jukeboxplus.platform.PlatformClient;
 import net.kyle.jukeboxplus.registry.ModPackets;
 //? if >=1.20
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.network.PacketByteBuf;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
@@ -260,13 +258,6 @@ public class JukeboxPlusScreen extends HandledScreen<JukeboxPlusScreenHandler> {
 
     // Client → server: send a control action. The transport differs per version.
     private static void sendAction(BlockPos pos, int action, int duration) {
-        //? if >=1.20.5 {
-        /*ClientPlayNetworking.send(new ModPackets.JukeboxActionPayload(action, pos, duration));
-        *///?} else {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeBlockPos(pos);
-        buf.writeInt(duration);
-        ClientPlayNetworking.send(ModPackets.idFor(action), buf);
-        //?}
+        PlatformClient.sendToServer(action, pos, duration);
     }
 }
