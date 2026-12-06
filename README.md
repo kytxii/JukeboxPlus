@@ -5,7 +5,7 @@
 ![Modrinth](https://img.shields.io/modrinth/dt/jukebox+?label=downloads&color=00AF5C&logo=modrinth)
 ![CurseForge](https://img.shields.io/curseforge/dt/1558003?label=downloads&color=F16436&logo=curseforge&style=flat-square)
 ![Minecraft](https://img.shields.io/badge/minecraft-1.19.4%20%E2%80%93%201.21.4-blue)
-![Fabric](https://img.shields.io/badge/loader-fabric-orange)
+![Loaders](https://img.shields.io/badge/loader-fabric%20%7C%20forge%20%7C%20neoforge-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 ---
@@ -36,26 +36,26 @@ Requires a vanilla jukebox plus additional materials — check the in-game recip
 
 ## Supported versions
 
-Jukebox+ ships a separate build per Minecraft version. **Download the file matching your Minecraft version** — each one covers a range:
+Jukebox+ ships a separate build per Minecraft version and loader. **Download the file matching your Minecraft version and loader** — each one covers a range:
 
-| Download | Works on | Java |
-|---|---|---|
-| `jukebox+1.1+1.19.4.jar` | 1.19.4 | 17 |
-| `jukebox+1.1+1.20.1.jar` | 1.20 – 1.20.2 | 17 |
-| `jukebox+1.2+1.20.4.jar` | 1.20.3 – 1.20.4 | 17 |
-| `jukebox+1.2+1.20.6.jar` | 1.20.5 – 1.20.6 | 21 |
-| `jukebox+1.2+1.21.1.jar` | 1.21 – 1.21.1 | 21 |
-| `jukebox+1.2+1.21.4.jar` | 1.21.2 – 1.21.4 | 21 |
+| Minecraft | Fabric | Forge | NeoForge | Java |
+|---|---|---|---|---|
+| 1.19.4 | `jukeboxplus-1.3+1.19.4-fabric.jar` | `jukeboxplus-1.3+1.19.4-forge.jar` | — | 17 |
+| 1.20 – 1.20.2 | `jukeboxplus-1.3+1.20.1-fabric.jar` | `jukeboxplus-1.3+1.20.1-forge.jar` (1.20.1 only) | — | 17 |
+| 1.20.3 – 1.20.4 | `jukeboxplus-1.3+1.20.4-fabric.jar` | — | `jukeboxplus-1.3+1.20.4-neoforge.jar` (1.20.4 only) | 17 |
+| 1.20.5 – 1.20.6 | `jukeboxplus-1.3+1.20.6-fabric.jar` | — | `jukeboxplus-1.3+1.20.6-neoforge.jar` (1.20.6 only) | 21 |
+| 1.21 – 1.21.1 | `jukeboxplus-1.3+1.21.1-fabric.jar` | — | `jukeboxplus-1.3+1.21.1-neoforge.jar` (1.21.1 only) | 21 |
+| 1.21.2 – 1.21.4 | `jukeboxplus-1.3+1.21.4-fabric.jar` | — | `jukeboxplus-1.3+1.21.4-neoforge.jar` (1.21.4 only) | 21 |
 
-All builds are Fabric and require [Fabric API](https://modrinth.com/mod/fabric-api). 1.21.5+ isn't supported yet.
+Fabric builds require [Fabric API](https://modrinth.com/mod/fabric-api). 1.21.5+ isn't supported yet.
 
 ---
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/)
-2. Download [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version
-3. Drop the **Jukebox+ jar for your Minecraft version** (see the table above) and Fabric API into your `mods` folder
+1. Install [Fabric Loader](https://fabricmc.net/use/installer/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/)
+2. On Fabric, also download [Fabric API](https://modrinth.com/mod/fabric-api) for your Minecraft version
+3. Drop the **Jukebox+ jar for your Minecraft version and loader** (see the table above) into your `mods` folder, plus Fabric API on Fabric
 4. Launch
 
 ---
@@ -73,7 +73,7 @@ Jukebox+ works with [AudioPlayer](https://modrinth.com/mod/audioplayer) custom M
 
 Without Simple Voice Chat installed, AudioPlayer discs are still recognized and won't break anything — but no audio will play and the jukebox will wait on that disc until you skip manually.
 
-AudioPlayer streaming requires **Minecraft 1.20.4+**.
+AudioPlayer is a Fabric mod, so this only works on **Fabric, Minecraft 1.20.4+**.
 
 ---
 
