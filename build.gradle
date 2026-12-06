@@ -13,10 +13,11 @@ stonecutter.constants.match(loader, 'fabric', 'forge', 'neoforge')
 
 // Per-version dependency table. Add a row when you add a version in settings.gradle.
 // forge / neoforge are only read by nodes of that loader; neoYarnPatch lines Yarn up
-// with NeoForge's method names (no patch is published for 1.20.4).
+// with NeoForge's method names (no patch is published for 1.20.4). packFormat /
+// dataPackFormat fill the pack.mcmeta Forge needs to load the mod's assets and data.
 def deps = [
-	'1.19.4':  [yarn: '1.19.4+build.2',  fapi: '0.87.2+1.19.4',   forge: '45.4.5',     java: 17, mcDep: '>=1.19.4 <1.20'],
-	'1.20.1':  [yarn: '1.20.1+build.10', fapi: '0.92.8+1.20.1',   forge: '47.4.29',    java: 17, mcDep: '>=1.20 <1.20.3'],
+	'1.19.4':  [yarn: '1.19.4+build.2',  fapi: '0.87.2+1.19.4',   forge: '45.4.5',     packFormat: 13, dataPackFormat: 12, java: 17, mcDep: '>=1.19.4 <1.20'],
+	'1.20.1':  [yarn: '1.20.1+build.10', fapi: '0.92.8+1.20.1',   forge: '47.4.29',    packFormat: 15, dataPackFormat: 15, java: 17, mcDep: '>=1.20 <1.20.3'],
 	'1.20.4':  [yarn: '1.20.4+build.3',  fapi: '0.97.3+1.20.4',   neoforge: '20.4.253', java: 17, mcDep: '>=1.20.3 <1.20.5'],
 	'1.20.6':  [yarn: '1.20.6+build.3',  fapi: '0.100.8+1.20.6',  neoforge: '20.6.144', neoYarnPatch: '1.20.6+build.6', java: 21, mcDep: '>=1.20.5 <1.21'],
 	'1.21.1':  [yarn: '1.21.1+build.3',  fapi: '0.116.0+1.21.1',  neoforge: '21.1.268', neoYarnPatch: '1.21+build.6',   java: 21, mcDep: '>=1.21 <1.21.2'],
@@ -99,28 +100,44 @@ processResources {
 		java_dependency     : ">=${deps.java}",
 		// mods.toml wants Maven ranges: ">=1.21 <1.21.2" -> "[1.21,1.21.2)"
 		minecraft_range     : deps.mcDep.replaceAll(/>=(\S+) <(\S+)/, '[$1,$2)'),
-		neoforge_range      : deps.neoforge ? "[${deps.neoforge.tokenize('.')[0..1].join('.')},)" : '',
+		loader              : loader,
+		// NeoForge "[21.1,)", Forge "[47,)"
+		loader_range        : deps.neoforge ? "[${deps.neoforge.tokenize('.')[0..1].join('.')},)"
+		                    : deps.forge ? "[${deps.forge.tokenize('.')[0]},)" : '',
 		// NeoForge 1.20.5 renamed the dependency flag
-		required            : stonecutter.eval(mcVersion, '>=1.20.5') ? 'type = "required"' : 'mandatory = true'
+		required            : stonecutter.eval(mcVersion, '>=1.20.5') ? 'type = "required"' : 'mandatory = true',
+		pack_format         : deps.packFormat ?: 0,
+		data_pack_format    : deps.dataPackFormat ?: 0
 	]
 	inputs.properties props
 
-	filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+	filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
 		expand props
 	}
 	if (loader != 'fabric') {
 		exclude 'fabric.mod.json'
 	}
-	if (loader != 'neoforge') {
+	if (loader != 'forge') {
+		exclude 'pack.mcmeta'
+	}
+	// One toml serves Forge and NeoForge. Forge and NeoForge 1.20.4 read the older file name.
+	if (loader == 'fabric') {
 		exclude 'META-INF/neoforge.mods.toml'
 	} else if (stonecutter.eval(mcVersion, '<1.20.5')) {
-		// NeoForge 1.20.4 still reads the Forge-era file name.
 		filesMatching('META-INF/neoforge.mods.toml') { name = 'mods.toml' }
 	}
 }
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = deps.java
+}
+
+// Launch runClient/runServer on the version's Java, not Gradle's JDK: Forge 1.19.4 can't
+// read newer class files (fails on JDK 25 with "Unsupported class file major version").
+tasks.withType(JavaExec).configureEach {
+	javaLauncher = javaToolchains.launcherFor {
+		languageVersion = JavaLanguageVersion.of(deps.java)
+	}
 }
 
 // Name every version's jar "jukeboxplus-<modver>+<mcver>-<loader>.jar" instead of using the

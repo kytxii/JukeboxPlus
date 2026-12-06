@@ -110,10 +110,10 @@ public class JukeboxPlusScreen extends HandledScreen<JukeboxPlusScreenHandler> {
         int y = (height - backgroundHeight) / 2;
 
         //? if >=1.20.2 {
-        renderBackground(context, mouseX, mouseY, delta);
-        //?} else {
-        /*renderBackground(context);
-        *///?}
+        /*renderBackground(context, mouseX, mouseY, delta);
+        *///?} else {
+        renderBackground(context);
+        //?}
 
         int discX = x + 10;
         int discY = y + 16;

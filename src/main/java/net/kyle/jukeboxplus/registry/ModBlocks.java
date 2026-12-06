@@ -8,7 +8,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.registry.Registry;
+import net.kyle.jukeboxplus.platform.PlatformRegistry;
 import net.minecraft.registry.Registries;
 //? if >=1.21.2 {
 /*import net.minecraft.registry.RegistryKey;
@@ -31,7 +31,7 @@ public class ModBlocks {
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
-        return Registry.register(Registries.BLOCK, JukeboxPlus.id(name), block);
+        return PlatformRegistry.register(Registries.BLOCK, JukeboxPlus.id(name), block);
     }
 
     private static Item registerBlockItem(String name, Block block) {
@@ -39,12 +39,12 @@ public class ModBlocks {
         //? if >=1.21.2 {
         /*settings = settings.registryKey(RegistryKey.of(RegistryKeys.ITEM, JukeboxPlus.id(name)));
         *///?}
-        return Registry.register(Registries.ITEM, JukeboxPlus.id(name),
+        return PlatformRegistry.register(Registries.ITEM, JukeboxPlus.id(name),
             new BlockItem(block, settings));
     }
 
     private static Block registerBlockWithoutItem(String name, Block block) {
-        return Registry.register(Registries.BLOCK,
+        return PlatformRegistry.register(Registries.BLOCK,
                 JukeboxPlus.id(name), block);
     }
 

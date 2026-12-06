@@ -5,7 +5,6 @@ import net.kyle.jukeboxplus.block.entity.JukeboxPlusBlockEntity;
 import net.kyle.jukeboxplus.platform.PlatformRegistry;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
 
 public class ModBlockEntities {
 
@@ -14,7 +13,7 @@ public class ModBlockEntities {
     public static void registerBlockEntities() {
         JukeboxPlus.LOGGER.info("Registering Block Entities for " + JukeboxPlus.MOD_ID);
         
-        JUKEBOX_PLUS_BLOCK_ENTITY = Registry.register(
+        JUKEBOX_PLUS_BLOCK_ENTITY = PlatformRegistry.register(
           Registries.BLOCK_ENTITY_TYPE,
           JukeboxPlus.id("jukebox_plus_block_entity"),
           PlatformRegistry.blockEntityType(

@@ -1,5 +1,5 @@
 //? if neoforge {
-package net.kyle.jukeboxplus.platform.neoforge;
+/*package net.kyle.jukeboxplus.platform.neoforge;
 
 import net.kyle.jukeboxplus.JukeboxPlus;
 import net.kyle.jukeboxplus.JukeboxPlusClient;
@@ -27,4 +27,4 @@ public class JukeboxPlusNeoForge {
         });
     }
 }
-//?}
+*///?}
