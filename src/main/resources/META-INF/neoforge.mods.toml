@@ -6,7 +6,7 @@ issueTrackerURL = "https://github.com/kytxii/JukeboxPlus/issues"
 [[mods]]
 modId = "jukeboxplus"
 version = "${version}"
-displayName = "JukeboxPlus"
+displayName = "Jukebox+"
 authors = "Karlito"
 displayURL = "https://modrinth.com/mod/jukebox+"
 logoFile = "assets/jukeboxplus/icon.png"
