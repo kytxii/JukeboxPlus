@@ -2,8 +2,8 @@
 
 > An interactive jukebox block that extends the vanilla jukebox with a 9-disc inventory, playback controls, and loop modes.
 
-![Modrinth](https://img.shields.io/modrinth/dt/jukebox+?label=downloads&color=00AF5C&logo=modrinth)
-![CurseForge](https://img.shields.io/curseforge/dt/1558003?label=downloads&color=F16436&logo=curseforge&style=flat-square)
+[![Modrinth](https://img.shields.io/modrinth/dt/jukebox-plus?label=downloads&color=00AF5C&logo=modrinth&style=flat-square)](https://modrinth.com/mod/jukebox-plus)
+[![CurseForge](https://img.shields.io/curseforge/dt/1558003?label=downloads&color=F16436&logo=curseforge&style=flat-square)](https://www.curseforge.com/minecraft/mc-mods/jukeboxplus)
 ![Minecraft](https://img.shields.io/badge/minecraft-1.19.4%20%E2%80%93%201.21.4-blue)
 ![Loaders](https://img.shields.io/badge/loader-fabric%20%7C%20forge%20%7C%20neoforge-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
